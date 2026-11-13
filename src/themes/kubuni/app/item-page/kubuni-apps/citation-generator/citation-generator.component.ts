@@ -41,17 +41,27 @@ export class CitationGeneratorComponent implements OnInit {
   generateCitations(){
     let dateIssued = this.object.firstMetadataValue(['dc.date.issued']);
     let identifierUrls  = this.object.allMetadataValues(['dc.identifier.uri']);
-    const cite = new Cite({
-      type: 'article-journal',
+    // Theses are cited as theses ("[Master's thesis, Karatina University]"), not as journal articles
+    const itemType = (this.object.firstMetadataValue(['dc.type']) || '').toLowerCase();
+    const isThesis = itemType.includes('thesis') || itemType.includes('dissertation');
+    const genre = itemType.includes('doctoral') ? 'Doctoral dissertation'
+      : itemType.includes('bachelor') ? 'Bachelor\'s thesis' : 'Master\'s thesis';
+    const cslData: any = {
+      type: isThesis ? 'thesis' : 'article-journal',
       title: this.object.firstMetadataValue(['dc.title']),
       author: this.object.allMetadataValues(['dc.contributor.author']),
       issued: {
         'date-parts': [this.extractDateParts(dateIssued)]
       },
-      'container-title': this.object.firstMetadataValue(['dc.publisher']),
       publisher: this.object.firstMetadataValue(['dc.publisher']),
       URL: identifierUrls[identifierUrls.length - 1] // get last url, first url could be external
-    });
+    };
+    if (isThesis) {
+      cslData.genre = genre;
+    } else {
+      cslData['container-title'] = this.object.firstMetadataValue(['dc.publisher']);
+    }
+    const cite = new Cite(cslData);
 
     this.apaCitation = cite.format('bibliography', {
       format: 'html',

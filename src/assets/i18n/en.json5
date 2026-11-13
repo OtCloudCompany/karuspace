@@ -7706,7 +7706,7 @@
 
   "item.page.license.title": "Rights and licensing",
 
-  "item.page.cc.license.title": "Creative Commons license",
+  "item.page.cc.license.title": "Licence",
 
   "item.page.cc.license.disclaimer": "Except where otherwised noted, this item's license is described as",
 
@@ -8237,4 +8237,26 @@
   "item.page.views": "Views",
 
   "graduationbooklet.page.titleprefix": "Graduation Booklet",
+
+  "item.page.title.alternative": "Alternative title",
+
+  "item.page.thesis.type": "Thesis type",
+
+  "item.page.department": "Department",
+
+  "item.page.coverage.spatial": "Study area",
+
+  "item.page.format.extent": "Extent",
+
+  "item.page.rights.holder": "Copyright holder",
+
+  "search.filters.filter.supervisor.head": "Supervisor",
+
+  "search.filters.filter.supervisor.placeholder": "Supervisor",
+
+  "search.filters.filter.supervisor.label": "Search supervisor",
+
+  "search.filters.applied.f.supervisor": "Supervisor",
+
+  "browse.metadata.supervisor": "Supervisor",
 }

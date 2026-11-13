@@ -12,6 +12,7 @@ import { CollectionsComponent } from 'src/app/item-page/field-components/collect
 import { ThemedMediaViewerComponent } from 'src/app/item-page/media-viewer/themed-media-viewer.component';
 import { MiradorViewerComponent } from 'src/app/item-page/mirador-viewer/mirador-viewer.component';
 import { ThemedFileSectionComponent } from 'src/app/item-page/simple/field-components/file-section/themed-file-section.component';
+import { ItemPageCcLicenseFieldComponent } from 'src/app/item-page/simple/field-components/specific-field/cc-license/item-page-cc-license-field.component';
 import { ItemPageDateFieldComponent } from 'src/app/item-page/simple/field-components/specific-field/date/item-page-date-field.component';
 import { GenericItemPageFieldComponent } from 'src/app/item-page/simple/field-components/specific-field/generic/generic-item-page-field.component';
 import { ThemedItemPageTitleFieldComponent } from 'src/app/item-page/simple/field-components/specific-field/title/themed-item-page-field.component';
@@ -41,6 +42,7 @@ import { StripLineBreaksPipe } from '../../../strip-line-breaks.pipe';
     CollectionsComponent,
     DsoEditMenuComponent,
     GenericItemPageFieldComponent,
+    ItemPageCcLicenseFieldComponent,
     ItemPageDateFieldComponent,
     ItemPageUriFieldComponent,
     MetadataFieldWrapperComponent,

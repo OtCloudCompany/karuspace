@@ -13,6 +13,9 @@
 <div class="">
     <ds-item-page-title-field [item]="object" class="me-auto"></ds-item-page-title-field>
 </div>
+  <ds-generic-item-page-field [item]="object" [fields]="['dc.title.alternative']"
+    [label]="'item.page.title.alternative'">
+  </ds-generic-item-page-field>
 <div class="row">
     <div class="col-xs-12 col-md-8">
 
@@ -79,8 +82,27 @@
         </ds-item-page-uri-field>
         <ds-generic-item-page-field [item]="object" [fields]="['dc.relation.ispartof']" [label]="'item.page.ispartof'">
         </ds-generic-item-page-field>
-        <ds-generic-item-page-field [item]="object" [fields]="['dc.rights']" [label]="'item.page.rights'">
-        </ds-generic-item-page-field>
+        <ds-generic-item-page-field [item]="object" [fields]="['dc.type']"
+      [label]="'item.page.thesis.type'">
+    </ds-generic-item-page-field>
+    <ds-generic-item-page-field [item]="object" [fields]="['dc.contributor.department']"
+      [label]="'item.page.department'">
+    </ds-generic-item-page-field>
+    <ds-generic-item-page-field [item]="object" [fields]="['dc.coverage.spatial']" [separator]="'; '"
+      [label]="'item.page.coverage.spatial'">
+    </ds-generic-item-page-field>
+    <ds-generic-item-page-field [item]="object" [fields]="['dc.format.extent']"
+      [label]="'item.page.format.extent'">
+    </ds-generic-item-page-field>
+    @if (object.firstMetadataValue('dc.rights.uri')) {
+      <ds-item-page-cc-license-field [item]="object" [variant]="'small'"></ds-item-page-cc-license-field>
+    } @else {
+      <ds-generic-item-page-field [item]="object" [fields]="['dc.rights']" [label]="'item.page.rights'">
+      </ds-generic-item-page-field>
+    }
+    <ds-generic-item-page-field [item]="object" [fields]="['dc.rights.holder']" [separator]="'; '"
+      [label]="'item.page.rights.holder'">
+    </ds-generic-item-page-field>
         <ds-usage-metrics [item]="object" (reportLoaded)="onReportLoaded($event)"></ds-usage-metrics>
     </div>
 </div>

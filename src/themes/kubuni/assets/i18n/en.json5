@@ -18,6 +18,18 @@
   "browse.comcol.by.supervisor": "By Supervisor",
   "browse.metadata.supervisor.breadcrumbs": "By Supervisor",
   "menu.section.browse_global_by_supervisor": "By Supervisor",
+  "item.page.title.alternative": "Alternative title",
+  "item.page.thesis.type": "Thesis type",
+  "item.page.department": "Department",
+  "item.page.coverage.spatial": "Study area",
+  "item.page.format.extent": "Extent",
+  "item.page.rights.holder": "Copyright holder",
+  "item.page.cc.license.title": "Licence",
+  "search.filters.filter.supervisor.head": "Supervisor",
+  "search.filters.filter.supervisor.placeholder": "Supervisor",
+  "search.filters.filter.supervisor.label": "Search supervisor",
+  "search.filters.applied.f.supervisor": "Supervisor",
+  "browse.metadata.supervisor": "Supervisor",
 
   "item.page.person.academicQualifications": "Academic Qualifications",
   "item.page.person.affiliation.department": "Department",
@@ -7134,7 +7146,6 @@
 
   "form.date-picker.placeholder.day": "Day",
 
-  "item.page.cc.license.title": "Creative Commons license",
 
   "item.page.cc.license.disclaimer": "Except where otherwised noted, this item's license is described as",
 
