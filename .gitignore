@@ -43,3 +43,6 @@ yarn-error.log
 junit.xml
 
 /src/mirador-viewer/config.local.js
+
+# Backend (DSpace server) config notes - not part of the frontend
+/karu-backend-config/
