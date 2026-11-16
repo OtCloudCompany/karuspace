@@ -1,0 +1,20 @@
+@if (links().length > 0) {
+  <section class="karu-related">
+    <h2 class="karu-section-title">{{ heading }}</h2>
+    <ul class="list-unstyled mb-2">
+      @for (link of links(); track link.route) {
+        <li class="karu-related-item">
+          <a [routerLink]="[link.route]">{{ link.title }}</a>
+          @if (link.meta) {
+            <div class="karu-related-meta">{{ link.meta }}</div>
+          }
+        </li>
+      }
+    </ul>
+    @if (total() > links().length) {
+      <a class="karu-view-all" [routerLink]="['/search']" [queryParams]="{ query: query }">
+        {{ 'karu.item.related.view-all' | translate: { count: total() } }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    }
+  </section>
+}

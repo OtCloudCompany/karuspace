@@ -1,0 +1,201 @@
+<article class="karu-item">
+  <header class="karu-item-header">
+    <ds-item-page-title-field [item]="object"></ds-item-page-title-field>
+    @for (alternative of alternativeTitles; track alternative) {
+      <p class="karu-alt-title">{{ alternative }}</p>
+    }
+    <p class="karu-summary">
+      @if (typeLabel) {
+        <span class="karu-type-badge">{{ typeLabel }}</span>
+      }
+      @for (part of summaryParts; track part; let last = $last) {
+        <span>{{ part }}</span>
+        @if (!last) {
+          <span class="karu-dot" aria-hidden="true">·</span>
+        }
+      }
+    </p>
+  </header>
+
+  <div class="karu-item-grid">
+    <!-- Files first: on phones this block sits directly under the title -->
+    <section class="karu-files" [attr.aria-label]="'item.page.files' | translate">
+      <div class="karu-thumb">
+        <ds-thumbnail [thumbnail]="object?.thumbnail | async" [limitWidth]="true"></ds-thumbnail>
+      </div>
+      <ds-item-page-file-section [item]="object"></ds-item-page-file-section>
+    </section>
+
+    <div class="karu-main">
+      @if (hasAudioVideo()) {
+        <section class="karu-player">
+          <ds-media-viewer [item]="object" [mediaOptions]="avOptions"></ds-media-viewer>
+        </section>
+      }
+
+      @if (abstractBlocks.length > 0) {
+        <section class="karu-abstract">
+          <h2 class="karu-section-title">{{ 'item.page.abstract' | translate }}</h2>
+          <div class="karu-abstract-text" #abstractBox [class.karu-clamped]="abstractIsLong() && !abstractExpanded()">
+            <!-- One justified block of text; a heading such as IKISIRI / ABSTRACT stays inline in bold -->
+            <p>
+              @for (block of abstractBlocks; track $index) {
+                @if (block.heading) {<strong>{{ block.heading }}:</strong>&#32;}{{ block.text }}&#32;
+              }
+            </p>
+          </div>
+          @if (abstractIsLong()) {
+            <button type="button" class="btn btn-link karu-more" (click)="abstractExpanded.set(!abstractExpanded())"
+              [attr.aria-expanded]="abstractExpanded()">
+              {{ (abstractExpanded() ? 'karu.item.abstract.less' : 'karu.item.abstract.more') | translate }}
+            </button>
+          }
+        </section>
+      }
+
+      @if (subjects.length > 0) {
+        <section class="karu-subjects">
+          <h2 class="karu-section-title">{{ 'item.page.subject' | translate }}</h2>
+          <ul class="karu-tags list-unstyled">
+            @for (subject of subjects; track subject) {
+              <li>
+                <a class="karu-tag" [routerLink]="['/search']" [queryParams]="{ 'f.subject': subject + ',equals' }">{{ subject }}</a>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="karu-cite">
+        @defer (on idle) {
+          <ds-citation-generator [object]="object"></ds-citation-generator>
+        } @placeholder {
+          <div class="karu-placeholder" style="min-height: 7rem"></div>
+        }
+      </section>
+
+      @if (description) {
+        <section>
+          <h2 class="karu-section-title">{{ (isThesis ? 'karu.item.degree' : 'item.page.description') | translate }}</h2>
+          <p class="karu-description">{{ description }}</p>
+        </section>
+      }
+
+      @if (handleUri) {
+        <section>
+          <h2 class="karu-section-title">{{ 'karu.item.permalink' | translate }}</h2>
+          <p class="mb-0"><a class="dont-break-out" [href]="handleUri">{{ handleUri }}</a></p>
+        </section>
+      }
+
+      <ds-item-page-collections [item]="object"></ds-item-page-collections>
+
+      @defer (on viewport) {
+        @if (titleQuery) {
+          <ds-karu-related-items [item]="object" [query]="titleQuery"
+            [heading]="'karu.item.related.same-title' | translate"></ds-karu-related-items>
+        }
+        @for (advisor of advisors.slice(0, 2); track advisor.name) {
+          <ds-karu-related-items [item]="object" [query]="advisor.query"
+            [heading]="'karu.item.related.supervisor' | translate: { name: advisor.name }"></ds-karu-related-items>
+        }
+        @if (departmentQuery) {
+          <ds-karu-related-items [item]="object" [query]="departmentQuery"
+            [heading]="'karu.item.related.department' | translate: { name: departmentName }"></ds-karu-related-items>
+        }
+      } @placeholder {
+        <div class="karu-placeholder" style="min-height: 1px"></div>
+      }
+
+      @defer (on viewport) {
+        <ds-usage-statistics [object]="object"></ds-usage-statistics>
+      } @placeholder {
+        <div class="karu-placeholder" style="min-height: 12rem"></div>
+      }
+    </div>
+
+    <aside class="karu-aside">
+      <section class="karu-panel karu-people">
+        <ds-metadata-representation-list class="ds-item-page-mixed-author-field" [parentItem]="object"
+          [itemType]="'Person'" [metadataFields]="['dc.contributor.author', 'dc.creator']"
+          [label]="'item.page.authors' | translate">
+        </ds-metadata-representation-list>
+        @if (advisors.length > 0) {
+          <h2 class="karu-panel-title">{{ 'item.page.advisors' | translate }}</h2>
+          <ul class="list-unstyled karu-names">
+            @for (advisor of advisors; track advisor.name) {
+              <li>
+                <a [routerLink]="['/search']" [queryParams]="{ query: advisor.query }"
+                  [attr.title]="'karu.item.supervisor.link' | translate: { name: advisor.name }">{{ advisor.name }}</a>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+
+      @if (aboutRows.length > 0 || doi) {
+        <section class="karu-panel karu-about">
+          <h2 class="karu-panel-title" id="karu-about-title">{{ 'karu.item.about' | translate }}</h2>
+          <table class="karu-about-table" aria-labelledby="karu-about-title">
+            <caption class="visually-hidden">{{ 'karu.item.about.caption' | translate }}</caption>
+            <tbody>
+              @for (row of aboutRows; track row.label) {
+                <tr>
+                  <th scope="row">{{ row.label | translate }}</th>
+                  <td>
+                    @for (value of row.values; track value) {
+                      <div>{{ value }}</div>
+                    }
+                  </td>
+                </tr>
+              }
+              @if (doi) {
+                <tr>
+                  <th scope="row">{{ 'item.page.doi' | translate }}</th>
+                  <td><a class="dont-break-out" [href]="doiUrl" target="_blank" rel="noopener">{{ doi }}</a></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </section>
+      }
+
+      @if (licence || plainRights.length > 0 || rightsHolders.length > 0) {
+        <section class="karu-panel karu-rights" [attr.aria-label]="'karu.item.rights' | translate">
+          <h2 class="karu-panel-title">{{ 'karu.item.rights' | translate }}</h2>
+          @if (copyrightLine) {
+            <p class="karu-copyright">{{ copyrightLine }}</p>
+          }
+          @if (licence) {
+            <a class="karu-licence" [href]="licence.uri" target="_blank" rel="license noopener">
+              @if (licence.badge) {
+                <img [src]="licence.badge" [alt]="licence.name" width="88" height="31" loading="lazy" decoding="async">
+              }
+              <span class="karu-licence-text">
+                <span class="karu-licence-code">{{ licence.code }}</span>
+                @if (licence.summary) {
+                  <span class="karu-licence-summary">{{ licence.summary }}</span>
+                }
+              </span>
+            </a>
+          }
+          @for (value of plainRights; track value) {
+            <p class="karu-rights-text">{{ value }}</p>
+          }
+        </section>
+      }
+
+      @defer (on idle) {
+        <ds-usage-metrics [item]="object"></ds-usage-metrics>
+      } @placeholder {
+        <div class="karu-placeholder" style="min-height: 4rem"></div>
+      }
+
+      <p class="karu-full-link">
+        <a class="btn btn-outline-primary btn-sm d-block w-100 text-center" [routerLink]="[itemPageRoute + '/full']" role="button">
+          <i class="fas fa-info-circle" aria-hidden="true"></i> {{ 'item.page.link.full' | translate }}
+        </a>
+      </p>
+    </aside>
+  </div>
+</article>

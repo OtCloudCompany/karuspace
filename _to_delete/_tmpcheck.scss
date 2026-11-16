@@ -1,0 +1,3 @@
+@import './_theme_sass_variable_overrides.scss';
+@import '../../../styles/_variables.scss';
+.check { primary: $primary; link: $link-color; hover: $link-hover-color; }

@@ -5,4 +5,11 @@
   //--ds-header-logo-height-xs: 50px;
   //--ds-header-icon-color: #{$link-color};
   //--ds-header-icon-color-hover: #{darken($link-color, 15%)};
+
+  // Footer colours and logo size. The theme footer reuses the base footer stylesheet, whose
+  // component-scoped rules beat global CSS; setting the variables it reads is the reliable way.
+  --ds-footer-bg: #04603a;
+  --ds-top-footer-bg: #068545;
+  --ds-footer-border: 0;
+  --ds-footer-logo-height: auto;
 }

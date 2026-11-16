@@ -1,23 +1,17 @@
-<div class="home-news-content mt-ncs">
-  <div class="overlay">
+<section class="home-news-content karu-hero mt-ncs">
+  <div class="karu-hero-shade">
     <div class="container">
-      <div class="d-flex flex-wrap">
-        <div class="news-spacer"></div>
-        <div>
-          <div class="container pt-2" style="max-width: 850px;">
-            <h3 class="mb-3 text-center text-white">EXPLORE, DISCOVER & SHARE</h3>
-              <ds-search-form [inPlaceSearch]="false"
-                [searchPlaceholder]="'home.search-form.placeholder' | translate">
-            </ds-search-form>
-          </div>
-          <p class="lead text-white text-center">
-            <em>KarUSpace</em> is a research repository platform for archiving, sharing and 
-            distributing scholarly work at Karatina University. The platform is an essential resource for the 
-            academic community providing access to published research articles, theses, conference papers, 
-            scholar profiles and a wide range of related materials.
+      <div class="karu-hero-text">
+        <p class="karu-hero-kicker">Karatina University Library</p>
+        <h1 class="karu-hero-title">Explore, discover <span>&amp;</span> share</h1>
+        <p class="karu-hero-lead">
+          <em>KarUSpace</em> holds the research of Karatina University: published articles, theses,
+          conference papers and scholar profiles, free to read and to cite.
         </p>
-        </div>
+        <ds-search-form [inPlaceSearch]="false"
+          [searchPlaceholder]="'home.search-form.placeholder' | translate">
+        </ds-search-form>
       </div>
     </div>
   </div>
-</div>
+</section>

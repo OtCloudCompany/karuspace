@@ -4,7 +4,16 @@
 @import '../../../styles/_global-styles.scss';
 
 :root {
-  --karu-green: #02773b;
+  --karu-green: #068545;
+  --karu-green-dark: #046a37;
+  --karu-green-tint: #e6f3ec;
+  --karu-gold-tint: #f6efe4;
+  --karu-ink: #1f2a24;
+  --karu-muted: #5b6660;
+  --karu-line: #dfe5e1;
+  --karu-forest: #068545;
+  --karu-paper: #faf6ee;
+  --karu-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   --karu-orange: #bb9257;
   --karu-red: #e63535;
   --bs-navbar-brand-font-size: 1rem !important;
@@ -16,10 +25,19 @@
   --bs-btn-hover-color: #fff !important;
 }
 
+// Primary actions are KarU green (white text on the gold failed contrast checks);
+// gold stays as the accent colour for badges, rules and highlights.
 .btn-primary {
-  background-color: var(--karu-orange) !important;
+  background-color: var(--karu-green) !important;
   color: #fff !important;
-  border-color: var(--karu-orange) !important;
+  border-color: var(--karu-green) !important;
+
+  &:hover,
+  &:focus-visible,
+  &:active {
+    background-color: var(--karu-green-dark) !important;
+    border-color: var(--karu-green-dark) !important;
+  }
 }
 
 .navbar-link a {
@@ -203,9 +221,7 @@ ds-recent-item-list .thumbnail img {
   }
 }
 
-.facet-filter .bg-secondary {
-  background-color: var(--karu-orange) !important;
-}
+
 
 footer {
   text-align: left !important;
@@ -244,4 +260,1327 @@ footer ul li {
   h2 .simple-view-element-header {
     font-size: 1.25rem !important;
   }
+}
+
+/* ==========================================================================
+   KarUSpace look
+   Brand cues: forest green, the gold of the crest's sun, warm paper tones and a
+   serif for titles and figures. Panels get their shape from fills and spacing,
+   not from outlines.
+   ========================================================================== */
+
+/* A small gold "ray" that introduces section headings (from the sun in the crest) */
+@mixin karu-ray {
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 1.1rem;
+    height: 2px;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    background: var(--karu-orange);
+    transform: rotate(-32deg);
+    transform-origin: left center;
+  }
+}
+
+/* ---------- Header ---------- */
+.karu-topbar {
+  background: var(--karu-forest);
+  color: #fff;
+  font-size: 0.8rem;
+
+  .karu-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.25rem;
+  }
+
+  a { color: #fff; }
+
+  .karu-topbar-name {
+    white-space: nowrap;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 600;
+
+    i { color: var(--karu-orange); margin-right: 0.35rem; }
+  }
+
+  .karu-topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin: 0;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      min-height: 2rem;
+      opacity: 0.85;
+
+      &:hover,
+      &:focus-visible { opacity: 1; color: var(--karu-orange); }
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .karu-topbar .karu-topbar-name { letter-spacing: 0.06em; font-size: 0.72rem; }
+}
+
+.karu-header {
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(6, 133, 69, 0.08), 0 8px 24px -18px rgba(6, 133, 69, 0.45);
+  position: relative;
+  z-index: 5;
+
+  .karu-logo {
+    width: auto;
+    height: 56px;
+  }
+
+  /* Menu links: a gold underline grows in on hover instead of a colour change */
+  #main-navbar .nav-link,
+  #main-navbar .navbar-link a {
+    position: relative;
+    font-weight: 600;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0.2rem;
+      height: 2px;
+      background: var(--karu-orange);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s ease;
+    }
+
+    &:hover::after,
+    &:focus-visible::after { transform: scaleX(1); }
+  }
+
+  @media (max-width: 575.98px) {
+    .karu-logo { height: 44px; }
+  }
+}
+
+/* ---------- Home: hero ---------- */
+.home-news-content.karu-hero {
+  min-height: 0 !important;
+  background-position: center 35% !important;
+
+  .karu-hero-shade {
+    background: linear-gradient(100deg, rgba(6, 133, 69, 0.47) 0%, rgba(6, 133, 69, 0.41) 42%, rgba(6, 133, 69, 0.12) 78%, rgba(6, 133, 69, 0.02) 100%);
+    padding: clamp(2.5rem, 7vw, 5.5rem) 0;
+  }
+
+  .karu-hero-text {
+    text-shadow: 0 1px 14px rgba(0, 40, 20, 0.45);
+    max-width: 38rem;
+    color: #fff;
+  }
+
+  .karu-hero-kicker {
+    color: var(--karu-orange);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    @include karu-ray;
+  }
+
+  .karu-hero-title {
+    font-family: var(--karu-serif);
+    font-size: clamp(2rem, 1.2rem + 3.6vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    text-wrap: balance;
+
+    span { color: var(--karu-orange); font-style: italic; }
+  }
+
+  .karu-hero-lead {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    opacity: 0.92;
+    margin-bottom: 1.5rem;
+    max-width: 34rem;
+  }
+
+  form {
+    max-width: 34rem !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+
+  @media (max-width: 767.98px) {
+    .karu-hero-shade {
+      background: linear-gradient(180deg, rgba(6, 133, 69, 0.55), rgba(6, 133, 69, 0.45));
+    }
+  }
+}
+
+/* ---------- Home: figures ---------- */
+.karu-stats-band {
+  background: var(--karu-paper);
+}
+
+.karu-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  padding: 1.5rem 0;
+
+  .karu-stats-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 0;
+
+    a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a:hover .karu-stat-number,
+    a:focus-visible .karu-stat-number { color: var(--karu-orange); }
+  }
+
+  .karu-stat-number {
+    display: block;
+    font-family: var(--karu-serif);
+    font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--karu-green-dark);
+    font-variant-numeric: tabular-nums lining-nums;
+    transition: color 0.15s ease;
+  }
+
+  .karu-stat-label {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--karu-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .karu-archive-cta {
+    display: block;
+    border: 0;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    background: var(--karu-forest);
+    color: #fff;
+    text-decoration: none;
+    padding: 0.8rem 1.25rem;
+    border-radius: 2px 14px 2px 14px;
+    transition: background 0.15s ease, transform 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--karu-green);
+      transform: translateY(-1px);
+    }
+  }
+
+  .karu-archive-cta-title {
+    display: block;
+    font-family: var(--karu-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+
+  .karu-archive-cta-sub {
+    display: block;
+    font-size: 0.82rem;
+    color: #e8d9bf;
+  }
+}
+
+/* ---------- Footer ---------- */
+footer.karu-footer {
+  .karu-footer-main {
+    position: relative;
+    overflow: hidden;
+    background: var(--karu-forest);
+
+    /* The sun from the crest, as faint rays rising from the corner */
+    &::after {
+      content: '';
+      position: absolute;
+      right: -11rem;
+      bottom: -12rem;
+      width: 26rem;
+      height: 26rem;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, rgba(187, 146, 87, 0.13) 0deg 5deg, transparent 5deg 15deg);
+      -webkit-mask-image: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 70%);
+      mask-image: radial-gradient(circle, transparent 0 22%, #000 23% 62%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .container { position: relative; z-index: 1; }
+  }
+
+  .karu-footer-title {
+    color: var(--karu-orange);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  ul li { margin-bottom: 0.55rem; }
+
+  ul li a {
+    text-decoration: none;
+    background: linear-gradient(var(--karu-orange), var(--karu-orange)) left bottom / 0 1px no-repeat;
+    transition: background-size 0.2s ease;
+
+    &:hover,
+    &:focus-visible { background-size: 100% 1px; }
+  }
+
+  .karu-footer-contact {
+    font-size: 0.92rem;
+    line-height: 1.7;
+
+    img {
+      min-width: 0 !important;
+      min-height: 0 !important;
+      width: 95px;
+      height: auto !important;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .karu-footer-bar {
+    background: #04603a;
+    color: #c9d6ce;
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+
+    .btn {
+      color: #c9d6ce !important;
+      font-size: 0.85rem;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible { color: #fff !important; }
+    }
+  }
+}
+
+/* ---------- Item pages (shared layout: karu-item-view) ---------- */
+.karu-item {
+  color: var(--karu-ink);
+  line-height: 1.6;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .karu-item-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    background: linear-gradient(var(--karu-orange), var(--karu-orange)) left bottom / 4.5rem 3px no-repeat;
+  }
+
+  .item-page-title-field {
+    font-family: var(--karu-serif);
+    color: var(--karu-forest);
+    font-size: clamp(1.4rem, 1.05rem + 1.5vw, 2.1rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.2;
+    text-wrap: pretty;
+    flex: 1 1 auto;
+    max-width: none;
+  }
+
+  .karu-alt-title {
+    font-family: var(--karu-serif);
+    color: var(--karu-muted);
+    font-style: italic;
+    margin: -0.5rem 0 0.75rem;
+  }
+
+  .karu-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    margin: 0;
+    color: var(--karu-muted);
+    font-size: 0.95rem;
+  }
+
+  .karu-type-badge {
+    color: var(--karu-green-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-right: 0.5rem;
+    @include karu-ray;
+  }
+
+  .karu-item-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'main files' 'main aside';
+    gap: 0 2.5rem;
+    align-items: start;
+  }
+
+  .karu-files { grid-area: files; }
+  .karu-main { grid-area: main; min-width: 0; }
+  .karu-aside { grid-area: aside; min-width: 0; }
+
+  .karu-main > section,
+  .karu-main > ds-item-page-collections,
+  .karu-related {
+    display: block;
+    margin-bottom: 1.75rem;
+  }
+
+  .karu-section-title,
+  .karu-panel-title,
+  .simple-view-element-header {
+    color: var(--karu-green-dark);
+    font-size: 0.76rem !important;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 0.6rem;
+  }
+
+  .karu-section-title { @include karu-ray; }
+
+  /* Files: a solid forest block; the cover page overlaps its top edge */
+  .karu-files {
+    background: var(--karu-forest);
+    color: #fff;
+    border-radius: 3px 3px 0 0;
+    padding: 0 1.1rem 1.1rem;
+    margin-top: 2.5rem;
+  }
+
+  .karu-thumb {
+    max-width: 150px;
+    margin: 0 auto 1rem;
+    transform: translateY(-2.5rem) rotate(-2deg);
+    margin-bottom: -1.25rem;
+
+    img {
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  .karu-file-list {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  a.karu-file-btn {
+    display: flex !important;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: left;
+    padding: 0.65rem 0.9rem;
+    margin: 0 !important;
+    min-height: 48px; /* comfortable touch target */
+    white-space: normal;
+    text-decoration: none;
+    border: 0 !important;
+    border-radius: 2px;
+    background: var(--karu-orange) !important;
+    color: #1b1408 !important;
+    box-shadow: none;
+    transition: background 0.15s ease;
+
+    &:hover,
+    &:focus-visible { background: #cfa76b !important; }
+
+    &.btn-outline-primary {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #fff !important;
+
+      &:hover,
+      &:focus-visible { background: rgba(255, 255, 255, 0.2) !important; }
+    }
+  }
+
+  .karu-file-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .karu-file-action { font-weight: 700; }
+
+  .karu-file-name {
+    font-size: 0.76rem;
+    opacity: 0.85;
+    overflow-wrap: anywhere;
+  }
+
+  .karu-file-size {
+    flex: 0 0 auto;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The record slip: one warm panel under the files block, sections set apart by space */
+  .karu-aside {
+    background: var(--karu-paper);
+    border-radius: 0 0 3px 3px;
+    padding: 1.4rem 1.1rem 0.4rem;
+  }
+
+  .karu-panel,
+  .karu-metrics {
+    margin-bottom: 1.6rem;
+  }
+
+  .karu-names {
+    margin: 0 0 0.9rem;
+
+    &:last-child { margin-bottom: 0; }
+
+    li { margin-bottom: 0.2rem; }
+  }
+
+  .karu-people .simple-view-element { margin-bottom: 0.9rem; }
+
+  /* Label ........ value, like an index card */
+  .karu-meta {
+    margin: 0;
+    font-size: 0.92rem;
+
+    dt {
+      float: left;
+      clear: left;
+      color: var(--karu-muted);
+      font-weight: 500;
+      padding-right: 0.4rem;
+      background: var(--karu-paper);
+    }
+
+    dd {
+      margin: 0 0 0.45rem;
+      text-align: right;
+      overflow-wrap: anywhere;
+      background: radial-gradient(circle, #b9b09c 1px, transparent 1.2px) left 0.95em / 6px 2px repeat-x;
+
+      > * {
+        display: inline;
+        background: var(--karu-paper);
+        padding-left: 0.4rem;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+    }
+  }
+
+  /* Rights: the copyright line set like a book's imprint, then the licence as one clickable unit */
+  .karu-copyright {
+    font-family: var(--karu-serif);
+    font-size: 1.05rem;
+    color: var(--karu-forest);
+    margin: 0 0 0.7rem;
+  }
+
+  a.karu-licence {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fff;
+    border-radius: 2px 12px 2px 12px;
+    padding: 0.6rem 0.75rem;
+    color: var(--karu-ink);
+    text-decoration: none;
+    transition: background 0.15s ease;
+
+    img { flex: 0 0 auto; display: block; }
+
+    &:hover,
+    &:focus-visible { background: #efe7d6; }
+  }
+
+  .karu-licence-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .karu-licence-code {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--karu-green-dark);
+  }
+
+  .karu-licence-summary {
+    font-size: 0.8rem;
+    color: var(--karu-muted);
+  }
+
+  .karu-rights-text {
+    font-size: 0.88rem;
+    margin: 0.6rem 0 0;
+  }
+
+  /* About this item: a two-column table; label column in the paper tone, values on white,
+     rows separated by a hairline gap rather than ruled borders */
+  .karu-about-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 3px;
+    font-size: 0.9rem;
+    margin: -3px 0 0;
+
+    th,
+    td {
+      padding: 0.45rem 0.65rem;
+      vertical-align: top;
+      border: 0;
+    }
+
+    th {
+      width: 38%;
+      background: #efe7d6;
+      color: var(--karu-forest);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px 0 0 2px;
+    }
+
+    td {
+      background: #fff;
+      color: var(--karu-ink);
+      overflow-wrap: anywhere;
+      border-radius: 0 10px 2px 0;
+
+      div + div { margin-top: 0.2rem; }
+    }
+
+    tr:hover th { background: var(--karu-orange); color: #1b1408; }
+  }
+
+  /* Usage */
+  .karu-metric-pair {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .karu-metric-number {
+    display: block;
+    font-family: var(--karu-serif);
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--karu-forest);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .karu-metric-label {
+    color: var(--karu-muted);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .karu-spark {
+    margin: 0.9rem 0 0;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 46px;
+      overflow: visible;
+    }
+
+    .karu-spark-area { fill: rgba(6, 133, 69, 0.12); }
+
+    .karu-spark-line {
+      fill: none;
+      stroke: var(--karu-green);
+      stroke-width: 2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    figcaption {
+      color: var(--karu-muted);
+      font-size: 0.74rem;
+      margin-top: 0.3rem;
+    }
+  }
+
+  .karu-countries {
+    margin: 0.9rem 0 0;
+    font-size: 0.82rem;
+
+    li {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .karu-country-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .karu-country-bar {
+      height: 6px;
+      background: rgba(6, 133, 69, 0.08);
+
+      span {
+        display: block;
+        height: 100%;
+        background: var(--karu-orange);
+      }
+    }
+
+    .karu-country-value { font-variant-numeric: tabular-nums; }
+  }
+
+  /* Audio / video player */
+  .karu-player video {
+    width: 100%;
+    max-height: 70vh;
+    background: #000;
+    border-radius: 3px;
+  }
+
+  /* Abstract */
+  .karu-abstract-text {
+    text-align: justify;
+    hyphens: auto;
+    font-size: 1.02rem;
+
+    p { margin-bottom: 0.75rem; }
+  }
+
+  .karu-clamped {
+    max-height: 8em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+    mask-image: linear-gradient(180deg, #000 70%, transparent);
+  }
+
+  .karu-more {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  /* Keywords: tinted chips, no outline */
+  .karu-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+  }
+
+  a.karu-tag {
+    display: inline-block;
+    background: var(--karu-green-tint);
+    border-radius: 2px;
+    color: var(--karu-green-dark);
+    font-size: 0.85rem;
+    padding: 0.2rem 0.6rem;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--karu-forest);
+      color: #fff;
+    }
+  }
+
+  .karu-description {
+    color: var(--karu-muted);
+    margin: 0;
+  }
+
+  /* Related items: numbered, like a reading list */
+  .karu-related ul { counter-reset: karu-rel; }
+
+  .karu-related-item {
+    counter-increment: karu-rel;
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    column-gap: 0.4rem;
+    margin-bottom: 0.7rem;
+
+    &::before {
+      content: counter(karu-rel);
+      grid-row: span 2;
+      font-family: var(--karu-serif);
+      font-size: 1.25rem;
+      line-height: 1.3;
+      color: var(--karu-orange);
+    }
+  }
+
+  .karu-related-meta {
+    grid-column: 2;
+    color: var(--karu-muted);
+    font-size: 0.85rem;
+  }
+
+  .karu-view-all {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--karu-orange);
+    outline-offset: 2px;
+  }
+
+  /* Tablets and phones: one column, files directly under the title */
+  @media (max-width: 767.98px) {
+    .karu-item-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      grid-template-areas: 'files' 'main' 'aside';
+      gap: 1.5rem;
+    }
+
+    .karu-files {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 0;
+      padding: 0.9rem;
+      border-radius: 3px;
+
+      ds-item-page-file-section,
+      ds-themed-item-page-file-section {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+    }
+
+    .karu-thumb {
+      flex: 0 0 72px;
+      margin: 0;
+      transform: rotate(-2deg);
+    }
+
+    .karu-aside { border-radius: 3px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+}
+
+
+/* ---------- Discovery filters (home page and search results) ----------
+   Each filter is a filled block with a leaf-cut corner; values read like an index with the count
+   set right in figures, and a green tick box. The base styles are component-scoped, hence !important. */
+.facet-filter {
+  background: var(--karu-paper) !important;
+  border: 0 !important;
+  border-radius: 2px 16px 2px 16px !important;
+  padding: 0.9rem 1rem 0.75rem !important;
+  box-shadow: none !important;
+  transition: background 0.15s ease;
+
+  &.focus { outline: 2px solid var(--karu-orange); outline-offset: 2px; }
+
+  .filter-name {
+    width: 100%;
+    align-items: center;
+    background: none;
+    border: 0;
+    padding: 0;
+
+    .h4 {
+      color: var(--karu-forest) !important;
+      font-size: 0.78rem !important;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 0 !important;
+    }
+  }
+
+  i.filter-toggle,
+  i {
+    color: var(--karu-orange) !important;
+    text-align: right;
+    font-size: 0.75rem;
+  }
+
+  .search-filter-wrapper { margin-top: 0.6rem; }
+
+  ds-search-facet-option a,
+  .filter-value,
+  a.d-flex {
+    color: var(--karu-ink) !important;
+    text-decoration: none !important;
+    border-radius: 2px;
+    padding: 0.15rem 0.3rem;
+    margin: 0 -0.3rem;
+
+    &:hover,
+    &:focus-visible { background: #efe7d6; }
+  }
+
+  .filter-checkbox,
+  input[type='checkbox'] {
+    accent-color: var(--karu-green);
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .break-facet { font-size: 0.9rem; line-height: 1.35; }
+
+  /* Counts: small pills in the KarU green tint; they turn solid green when the row is hovered */
+  .badge,
+  .bg-secondary {
+    background: var(--karu-green-tint) !important;
+    color: var(--karu-green-dark) !important;
+    border-radius: 999px !important;
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    min-width: 1.9rem;
+    padding: 0.28rem 0.5rem !important;
+    text-align: center;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  a:hover .badge,
+  a:focus-visible .badge {
+    background: var(--karu-green) !important;
+    color: #fff !important;
+  }
+
+  /* Selected values */
+  ds-search-facet-selected-option a,
+  ds-search-facet-selected-option .filter-value {
+    font-weight: 600;
+    color: var(--karu-forest) !important;
+  }
+
+  /* "Show more" / "Collapse" / the filter search box */
+  .show-toggle,
+  button.btn-link,
+  a.btn-link {
+    color: var(--karu-green-dark) !important;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0;
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  input.form-control {
+    border: 0 !important;
+    border-radius: 2px;
+    background: #fff;
+    font-size: 0.85rem;
+  }
+}
+
+/* The sidebar heading ("Filters") and the reset button */
+ds-search-filters h2,
+ds-search-filters h3,
+ds-themed-search-filters h2,
+ds-themed-search-filters h3 {
+  font-family: var(--karu-serif);
+  color: var(--karu-forest);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
+/* Applied filter chips above the results */
+ds-search-labels .badge,
+ds-search-label a.badge,
+.search-labels .badge {
+  background: var(--karu-forest) !important;
+  color: #fff !important;
+  border-radius: 2px 10px 2px 10px !important;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem !important;
+}
+
+
+/* ---------- Scholar profiles ---------- */
+/* The "Scholar Profile / Share" strip runs the full width of the page content */
+.karu-profile .person-title ds-item-page-navbar .container { max-width: none; }
+
+.karu-profile {
+  .karu-profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: 0 2.5rem;
+    align-items: start;
+    margin-bottom: 2.5rem;
+  }
+
+  .karu-profile-main > section,
+  .karu-profile-main > ds-related-items {
+    display: block;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Side column: one warm panel; the photo sits on a forest block at its top */
+  .karu-profile-side {
+    background: var(--karu-paper);
+    border-radius: 3px;
+    padding: 0 1.1rem 1.2rem;
+  }
+
+  .karu-profile-photo {
+    background: var(--karu-forest);
+    margin: 0 -1.1rem 1.4rem;
+    padding: 1.1rem;
+    border-radius: 3px 3px 0 0;
+
+    ds-thumbnail,
+    ds-themed-thumbnail { display: block; }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 2px 22px 2px 22px;
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.55);
+      background: #fff;
+    }
+  }
+
+  .karu-profile-links {
+    margin: 0;
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem 0.6rem;
+      margin: 0 -0.6rem 0.15rem;
+      border-radius: 2px;
+      color: var(--karu-ink);
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible { background: #efe7d6; }
+
+      i {
+        width: 1.4rem;
+        text-align: center;
+        font-size: 1.15rem;
+        color: var(--karu-green);
+      }
+    }
+  }
+
+  .karu-profile-link-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .karu-profile-link-name { font-weight: 700; font-size: 0.9rem; }
+
+  .karu-profile-link-id {
+    font-size: 0.78rem;
+    color: var(--karu-muted);
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .karu-profile-share {
+    display: flex;
+    gap: 0.4rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 2px 10px 2px 10px;
+      background: #fff;
+      color: var(--karu-green-dark);
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+
+      &:hover,
+      &:focus-visible { background: var(--karu-forest); color: #fff; }
+    }
+  }
+
+  /* Bio: one justified block */
+  .karu-profile-bio {
+    text-align: justify;
+    hyphens: auto;
+    font-size: 1.02rem;
+    line-height: 1.65;
+
+    .karu-section-title { text-align: left; }
+  }
+
+  /* On the white page the table's value cells take the paper tone instead of white */
+  .karu-profile-table {
+    max-width: 46rem;
+
+    th { width: 14rem; }
+    td { background: var(--karu-paper); }
+  }
+
+  @media (max-width: 767.98px) {
+    .karu-profile-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+
+    .karu-profile-photo img { max-width: 15rem; margin: 0 auto; }
+    .karu-profile-table th { width: 38%; }
+  }
+}
+
+/* The tab already says whose works these are, so the "Author ID: ..." / "Supervisor: ..." chip
+   above the list is hidden; removing that chip used to empty the list */
+.karu-profile-works ds-search-labels,
+.karu-profile-works ds-themed-search-labels { display: none !important; }
+
+/* Works tabs: the active tab is marked by a gold bar, with the count as a pill */
+.karu-tabs.nav-tabs {
+  border-bottom: 2px solid #efe7d6;
+  gap: 0.25rem;
+
+  .nav-link {
+    border: 0;
+    border-radius: 0;
+    margin-bottom: -2px;
+    padding: 0.7rem 1.1rem;
+    color: var(--karu-muted);
+    font-weight: 600;
+    background: none;
+    border-bottom: 3px solid transparent;
+
+    &:hover { color: var(--karu-forest); }
+
+    &.active {
+      color: var(--karu-forest);
+      border-bottom-color: var(--karu-orange);
+    }
+  }
+
+  .karu-tab-count {
+    display: inline-block;
+    margin-left: 0.4rem;
+    min-width: 1.7rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 999px;
+    background: var(--karu-green-tint);
+    color: var(--karu-green-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-link.active .karu-tab-count {
+    background: var(--karu-green);
+    color: #fff;
+  }
+}
+
+/* ---------- Scholar profile: salutation before the name, and the "At a Glance" strip ---------- */
+.karu-profile .karu-salutation {
+  color: inherit;
+  font-weight: inherit;
+  margin-right: 0.3em;
+}
+
+.karu-impact {
+  background: var(--karu-paper);
+  margin: 0 0 1.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 3px 14px 3px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+
+  .karu-impact-head { display: flex; align-items: baseline; gap: 0.75rem; }
+
+  .karu-impact-title {
+    margin: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--karu-green-dark);
+    @include karu-ray;
+  }
+
+  .karu-impact-span { font-size: 0.75rem; color: var(--karu-muted); }
+
+  .karu-impact-figures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    flex: 1 1 auto;
+  }
+
+  .karu-impact-fig {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+
+    dd {
+      margin: 0;
+      background: #cfe9da;
+      color: var(--karu-green-dark);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    dt { font-size: 0.78rem; font-weight: 500; color: var(--karu-muted); }
+  }
+
+  .karu-impact-loading {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--karu-muted);
+  }
+
+  .karu-impact-spinner {
+    width: 0.95rem;
+    height: 0.95rem;
+    border: 2px solid #e6dfcf;
+    border-top-color: var(--karu-green);
+    border-radius: 50%;
+    animation: karu-impact-spin 0.8s linear infinite;
+  }
+
+  .karu-impact-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--karu-orange);
+    color: #fff;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: auto;
+    transition: background-color 0.15s;
+    i { font-size: 0.65rem; }
+    &:hover, &:focus-visible { background: #a67f45; }
+  }
+
+  .karu-impact-detail {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 2rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #efe7d6;
+    color: var(--karu-ink);
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--karu-muted);
+    }
+  }
+
+  .karu-impact-works {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.85rem;
+
+    li { margin-bottom: 0.45rem; }
+    span { display: block; font-size: 0.75rem; color: var(--karu-muted); }
+  }
+
+  .karu-impact-bars {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+      display: grid;
+      grid-template-columns: minmax(0, 7rem) 1fr 2.5rem;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.82rem;
+    }
+    .karu-impact-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .karu-impact-bar { height: 0.5rem; background: #e6dfcf; }
+    .karu-impact-bar i { display: block; height: 100%; background: var(--karu-green); }
+    .karu-impact-bar-value { text-align: right; font-variant-numeric: tabular-nums; }
+  }
+
+  .karu-impact-spark { display: block; width: 100%; height: 3rem; }
+  .karu-impact-area { fill: rgba(6, 133, 69, 0.14); }
+  .karu-impact-line { fill: none; stroke: var(--karu-green); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+  .karu-impact-range { margin: 0.3rem 0 0; font-size: 0.72rem; color: var(--karu-muted); }
+}
+
+@keyframes karu-impact-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .karu-impact .karu-impact-spinner { animation-duration: 2.4s; }
 }

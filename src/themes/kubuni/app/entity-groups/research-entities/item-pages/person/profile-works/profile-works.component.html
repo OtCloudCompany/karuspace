@@ -1,0 +1,27 @@
+@if (tabs().length > 0) {
+  <section class="karu-profile-works">
+    <ul ngbNav #works="ngbNav" [destroyOnHide]="true" [activeId]="activeTab()" (navChange)="onTabChange($event)"
+      class="nav-tabs karu-tabs" role="tablist">
+      @for (tab of tabs(); track tab.id) {
+        <li [ngbNavItem]="tab.id" role="presentation">
+          <a ngbNavLink role="tab">
+            {{ tab.label | translate }} <span class="karu-tab-count">{{ tab.count }}</span>
+          </a>
+          <ng-template ngbNavContent>
+            <div class="mt-4">
+              <ds-configuration-search-page
+                [fixedFilterQuery]="tab.fixedFilter"
+                [configuration]="tab.configuration"
+                [searchEnabled]="true"
+                [showSidebar]="tab.sidebar"
+                [sideBarWidth]="3"
+                [showCsvExport]="true">
+              </ds-configuration-search-page>
+            </div>
+          </ng-template>
+        </li>
+      }
+    </ul>
+    <div [ngbNavOutlet]="works"></div>
+  </section>
+}

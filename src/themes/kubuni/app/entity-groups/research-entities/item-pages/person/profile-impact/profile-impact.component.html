@@ -1,0 +1,97 @@
+@if (publications() > 0 || supervised() > 0) {
+  <section class="karu-impact" [attr.aria-label]="'karu.profile.impact.title' | translate">
+    <div class="karu-impact-head">
+      <h2 class="karu-impact-title">{{ 'karu.profile.impact.title' | translate }}</h2>
+      @if (firstYear()) {
+        <span class="karu-impact-span">{{ 'karu.profile.impact.active' | translate }} {{ firstYear() }}@if (lastYear() !== firstYear()) { – {{ lastYear() }} }</span>
+      }
+    </div>
+
+    <dl class="karu-impact-figures">
+      @if (publications() > 0) {
+        <div class="karu-impact-fig">
+          <dd>{{ publications() | number }}</dd>
+          <dt>{{ 'karu.profile.impact.publications' | translate }}</dt>
+        </div>
+      }
+      @if (supervised() > 0) {
+        <div class="karu-impact-fig">
+          <dd>{{ supervised() | number }}</dd>
+          <dt>{{ 'karu.profile.impact.supervised' | translate }}</dt>
+        </div>
+      }
+      @if (statsReady() && views() > 0) {
+        <div class="karu-impact-fig">
+          <dd>{{ views() | number }}</dd>
+          <dt>{{ 'karu.profile.impact.views' | translate }}</dt>
+        </div>
+      }
+      @if (statsReady() && downloads() > 0) {
+        <div class="karu-impact-fig">
+          <dd>{{ downloads() | number }}</dd>
+          <dt>{{ 'karu.profile.impact.downloads' | translate }}</dt>
+        </div>
+      }
+      @if (statsReady() && countryCount() > 0) {
+        <div class="karu-impact-fig">
+          <dd>{{ countryCount() | number }}</dd>
+          <dt>{{ 'karu.profile.impact.countries' | translate }}</dt>
+        </div>
+      }
+      @if (!statsReady()) {
+        <div class="karu-impact-loading" role="status" aria-live="polite">
+          <span class="karu-impact-spinner" aria-hidden="true"></span>
+          {{ 'karu.profile.impact.loading' | translate }}
+        </div>
+      }
+    </dl>
+
+    @if (statsReady() && (topWorks().length || countries().length || line())) {
+      <button type="button" class="karu-impact-more" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+        <i class="fas" [class.fa-chevron-down]="!open()" [class.fa-chevron-up]="open()" aria-hidden="true"></i>
+        {{ (open() ? 'karu.profile.impact.less' : 'karu.profile.impact.more') | translate }}
+      </button>
+    }
+    @if (open() && statsReady()) {
+      <div class="karu-impact-detail">
+        @if (topWorks().length) {
+          <div class="karu-impact-col">
+            <h3>{{ 'karu.profile.impact.topWorks' | translate }}</h3>
+            <ol class="karu-impact-works">
+              @for (w of topWorks(); track w.route) {
+                <li>
+                  <a [routerLink]="w.route">{{ w.title }}</a>
+                  <span>{{ w.views | number }} {{ 'karu.profile.impact.viewsShort' | translate }} · {{ w.downloads | number }} {{ 'karu.profile.impact.downloadsShort' | translate }}</span>
+                </li>
+              }
+            </ol>
+          </div>
+        }
+        @if (countries().length) {
+          <div class="karu-impact-col">
+            <h3>{{ 'karu.profile.impact.readers' | translate }}</h3>
+            <ul class="karu-impact-bars">
+              @for (c of countries(); track c.label) {
+                <li>
+                  <span class="karu-impact-bar-label">{{ c.label }}</span>
+                  <span class="karu-impact-bar"><i [style.width.%]="c.share"></i></span>
+                  <span class="karu-impact-bar-value">{{ c.value | number }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+        @if (line()) {
+          <div class="karu-impact-col">
+            <h3>{{ 'karu.profile.impact.trend' | translate }}</h3>
+            <svg class="karu-impact-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+              <path class="karu-impact-area" [attr.d]="area()"></path>
+              <path class="karu-impact-line" [attr.d]="line()"></path>
+            </svg>
+            <p class="karu-impact-range">{{ months()[0] }} – {{ months()[months().length - 1] }}</p>
+          </div>
+        }
+      </div>
+    }
+  </section>
+}

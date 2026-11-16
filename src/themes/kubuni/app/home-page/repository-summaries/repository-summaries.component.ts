@@ -1,7 +1,4 @@
-import {
-  NgFor,
-  NgIf,
-} from '@angular/common';
+import { RouterLink } from '@angular/router';
 import {
   Component,
   OnDestroy,
@@ -25,13 +22,14 @@ import { PaginatedSearchOptions } from '@dspace/core/shared/search/models/pagina
 import { SearchFilterConfig } from '@dspace/core/shared/search/models/search-filter-config.model';
 
 import { KubuniFacetValue } from '../../shared/facetValue.model';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { SelfArchiveComponent } from '../../self-archive/self-archive.component';
 
 @Component({
   selector: 'ds-repository-summaries',
   standalone: true,
   imports: [
-    NgFor,
-    NgIf,
+    RouterLink,
     ThemedLoadingComponent,
   ],
   templateUrl: './repository-summaries.component.html',
@@ -50,7 +48,13 @@ export class RepositorySummariesComponent implements OnInit, OnDestroy {
   constructor(
     private searchService: SearchService,
     private searchConfigurationService: SearchConfigurationService,
+    private modalService: NgbModal,
   ) { }
+
+  /** The self-archiving instructions open in a dialog (there is no /self-archive page) */
+  openSelfArchive(): void {
+    this.modalService.open(SelfArchiveComponent, { size: 'lg', scrollable: true, ariaLabelledBy: 'karu-self-archive-title' });
+  }
 
   ngOnInit(): void {
     this.scope$ = this.searchConfigurationService.getCurrentScope('');

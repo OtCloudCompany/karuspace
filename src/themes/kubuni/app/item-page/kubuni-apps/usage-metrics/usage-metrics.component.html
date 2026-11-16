@@ -1,16 +1,35 @@
 @if (reportsLoaded) {
-    <section class="simple-view-element mb-3">
-        <h4 class="simple-view-element-header">Usage Metrics</h4>
-        <div class="metrics-row" style="display: flex; gap: 2rem;">
-            <div aria-hidden="false" class="metric">
-                <b class="metric-count">{{ totalViews }} </b>
-                <span class="metric-name d-block"> views </span>
-            </div>
-            <div aria-hidden="false" class="metric">
-                <b class="metric-count">{{ totalDownloads }}</b>
-                <span class="metric-name d-block"> downloads </span>
-            </div>
-        </div>
-    </section>
+  <section class="karu-metrics" aria-label="Usage metrics">
+    <h2 class="karu-panel-title">Usage</h2>
+    <div class="karu-metric-pair">
+      <div class="karu-metric">
+        <span class="karu-metric-number">{{ totalViews || 0 }}</span>
+        <span class="karu-metric-label">views</span>
+      </div>
+      <div class="karu-metric">
+        <span class="karu-metric-number">{{ totalDownloads || 0 }}</span>
+        <span class="karu-metric-label">downloads</span>
+      </div>
+    </div>
+    @if (sparkLine) {
+      <figure class="karu-spark">
+        <svg viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-label="Views per month">
+          <path class="karu-spark-area" [attr.d]="sparkArea"></path>
+          <path class="karu-spark-line" [attr.d]="sparkLine" vector-effect="non-scaling-stroke"></path>
+        </svg>
+        <figcaption>Views per month · {{ sparkRange }}</figcaption>
+      </figure>
+    }
+    @if (leadingCountries.length > 0) {
+      <ol class="karu-countries list-unstyled">
+        @for (country of leadingCountries; track country.label) {
+          <li>
+            <span class="karu-country-name">{{ country.label }}</span>
+            <span class="karu-country-bar"><span [style.width.%]="country.share"></span></span>
+            <span class="karu-country-value">{{ country.value }}</span>
+          </li>
+        }
+      </ol>
+    }
+  </section>
 }
-

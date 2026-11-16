@@ -26,6 +26,15 @@
 //
 // $link-color: $info !default;
 
+// Karatina University brand colours. These must be set BEFORE the import below so that every
+// Bootstrap/DSpace value derived from them (links, outline buttons, focus rings, badges) follows.
+$karu-green: #068545;
+$karu-green-dark: #046a37;
+$karu-gold: #bb9257;
+$primary: $karu-green;
+$link-color: $karu-green-dark;
+$link-hover-color: #034d29;
+
 // Add new semantic colors here (you don't need to add existing semantic colors)
 @import '../../../styles/_variables.scss';
 $theme-custom-semantic-colors: (

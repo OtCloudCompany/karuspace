@@ -1,1 +1,26 @@
-
+<ng-container *ngVar="(bitstreams$ | async) as bitstreams">
+  @if (bitstreams?.length > 0) {
+    <div class="karu-file-list">
+      @for (file of bitstreams; track file; let first = $first) {
+        <ds-file-download-link [bitstream]="file" [item]="item"
+          [cssClasses]="'karu-file-btn btn ' + (first ? 'btn-primary' : 'btn-outline-primary')">
+          <span class="karu-file-icon"><i class="fas fa-download" aria-hidden="true"></i></span>
+          <span class="karu-file-text">
+            <span class="karu-file-action">{{ 'karu.item.download' | translate }}</span>
+            <span class="karu-file-name">{{ dsoNameService.getName(file) }}</span>
+          </span>
+          <span class="karu-file-size">{{ file?.sizeBytes | dsFileSize }}</span>
+        </ds-file-download-link>
+      }
+      @if (isLoading) {
+        <ds-loading message="{{'loading.default' | translate}}" [showMessage]="false"></ds-loading>
+      }
+      @if (!isLastPage) {
+        <button class="bitstream-view-more btn btn-outline-secondary btn-sm" (click)="getNextPage()">{{'item.page.bitstreams.view-more' | translate}}</button>
+      }
+      @if (isLastPage && currentPage !== 1) {
+        <button class="bitstream-collapse btn btn-outline-secondary btn-sm" (click)="currentPage = undefined; getNextPage();">{{'item.page.bitstreams.collapse' | translate}}</button>
+      }
+    </div>
+  }
+</ng-container>

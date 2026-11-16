@@ -2,11 +2,9 @@ import { AsyncPipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
-import { ThemedItemPageTitleFieldComponent } from 'src/app/item-page/simple/field-components/specific-field/title/themed-item-page-field.component';
-import { TabbedRelatedEntitiesSearchComponent } from 'src/app/item-page/simple/related-entities/tabbed-related-entities-search/tabbed-related-entities-search.component';
+import { ProfileWorksComponent } from './profile-works/profile-works.component';
+import { ProfileImpactComponent } from './profile-impact/profile-impact.component';
 import { RelatedItemsComponent } from 'src/app/item-page/simple/related-items/related-items-component';
-import { DsoEditMenuComponent } from 'src/app/shared/dso-page/dso-edit-menu/dso-edit-menu.component';
-import { MetadataFieldWrapperComponent } from 'src/app/shared/metadata-field-wrapper/metadata-field-wrapper.component';
 import { ThemedResultsBackButtonComponent } from 'src/app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from 'src/app/thumbnail/themed-thumbnail.component';
 
@@ -16,7 +14,6 @@ import { PersonComponent as BaseComponent } from '../../../../../../../app/entit
 import { listableObjectComponent } from '../../../../../../../app/shared/object-collection/shared/listable-object/listable-object.decorator';
 import { TruncatableComponent } from 'src/app/shared/truncatable/truncatable.component';
 import { TruncatablePartComponent } from 'src/app/shared/truncatable/truncatable-part/truncatable-part.component';
-import { CapitalizePipe } from 'src/app/shared/utils/capitalize.pipe';
 import { StripLineBreaksPipe } from 'src/themes/kubuni/app/otcloud-apps/strip-line-breaks.pipe';
 
 @listableObjectComponent('Person', ViewMode.StandalonePage, Context.Any, 'kubuni')
@@ -26,16 +23,14 @@ import { StripLineBreaksPipe } from 'src/themes/kubuni/app/otcloud-apps/strip-li
   templateUrl: './person.component.html',
   imports: [
     AsyncPipe,
-    DsoEditMenuComponent,
-    MetadataFieldWrapperComponent,
     RelatedItemsComponent,
     RouterLink,
-    TabbedRelatedEntitiesSearchComponent,
-    ThemedItemPageTitleFieldComponent,
+    ProfileWorksComponent,
+    ProfileImpactComponent,
     ThemedResultsBackButtonComponent,
     ThemedThumbnailComponent,
     TranslateModule, TruncatableComponent,
-    TruncatablePartComponent, CapitalizePipe, StripLineBreaksPipe
+    TruncatablePartComponent, StripLineBreaksPipe
   ],
 })
 export class PersonComponent extends BaseComponent implements OnInit {
@@ -51,6 +46,12 @@ export class PersonComponent extends BaseComponent implements OnInit {
   givenName: string;
   familyName: string;
   fullName: string;
+  salutation = '';
+  /** Job titles, department and school for the line under the name */
+  summaryParts: string[] = [];
+  interests: string[] = [];
+  detailRows: { label: string, values: string[] }[] = [];
+  profileLinks: { name: string, id: string, url: string, icon: string }[] = [];
 
   ngOnInit(): void {
     super.ngOnInit();
@@ -60,6 +61,26 @@ export class PersonComponent extends BaseComponent implements OnInit {
     this.shortBio = this.object.firstMetadataValue(['person.shortBio']);
     this.identifierURLs = this.object.allMetadataValues(['dc.identifier.uri']);
     this.handleIdentifier = this.identifierURLs[this.identifierURLs.length - 1];
+    const all = (field: string) => (this.object.allMetadataValues([field]) || []).map((v: string) => (v || '').trim()).filter((v: string) => !!v);
+    this.salutation = (this.object.firstMetadataValue('person.salutation') || '').trim();
+    this.summaryParts = [...all('person.jobTitle'), ...all('person.affiliation.department').slice(0, 1)];
+    this.interests = all('person.subjectInterest');
+    this.detailRows = [
+      { label: 'item.page.person.affiliation.department', values: all('person.affiliation.department') },
+      { label: 'item.page.person.affiliation.faculty', values: [...all('person.affiliation.school'), ...all('person.affiliation.faculty')] },
+      { label: 'item.page.person.affiliation.institutionName', values: all('person.affiliation.institutionName') },
+      { label: 'item.page.person.specialty', values: all('person.specialty') },
+      { label: 'item.page.person.academicQualifications', values: all('person.academicQualification') },
+      { label: 'item.page.person.knowsLanguage', values: all('person.knowsLanguage').map((code: string) => this.getLanguageName(code)) },
+    ].filter((row: { label: string, values: string[] }) => row.values.length > 0);
+    const orcid = all('person.identifier.orcid')[0];
+    const scholar = all('person.identifier.gsid')[0];
+    const linkedin = all('person.identifier.linkedin')[0];
+    this.profileLinks = [
+      orcid ? { name: 'ORCID', id: orcid.replace(/^https?:\/\/orcid\.org\//, ''), url: orcid, icon: 'fab fa-orcid' } : null,
+      scholar ? { name: 'Google Scholar', id: 'scholar.google.com', url: scholar, icon: 'fas fa-graduation-cap' } : null,
+      linkedin ? { name: 'LinkedIn', id: linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, '').replace(/\/$/, ''), url: linkedin, icon: 'fab fa-linkedin' } : null,
+    ].filter((link: any) => !!link && /^https?:\/\//.test(link.url));
     this.shareLinks = {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${this.handleIdentifier}`,
       twitter: `https://twitter.com/intent/tweet?text=${this.fullName}&url=${this.handleIdentifier}`,

@@ -79,6 +79,37 @@ export class UsageMetricsComponent implements OnInit {
     });
   }
 
+  /** Monthly views as an SVG path (100 x 30 box) for the small trend line */
+  get sparkLine(): string {
+    const values = (this.dataList || []).map((v: any) => Number(v) || 0);
+    if (values.length < 2) {
+      return '';
+    }
+    const max = Math.max(...values, 1);
+    return values.map((v: number, i: number) => {
+      const x = (i / (values.length - 1)) * 100;
+      const y = 28 - (v / max) * 26;
+      return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join(' ');
+  }
+
+  /** The same line closed along the bottom, used for the soft fill under it */
+  get sparkArea(): string {
+    return this.sparkLine ? `${this.sparkLine} L100 30 L0 30 Z` : '';
+  }
+
+  get sparkRange(): string {
+    const months = this.retrievedMonths || [];
+    return months.length > 1 ? `${months[0]} – ${months[months.length - 1]}` : '';
+  }
+
+  /** Top three countries with their share of the leading country, for the bars */
+  get leadingCountries(): { label: string, value: number, share: number }[] {
+    const rows = (this.countriesTableData || []).slice(0, 3);
+    const max = Math.max(...rows.map((row: any) => Number(row.value) || 0), 1);
+    return rows.map((row: any) => ({ label: row.countryLabel, value: Number(row.value) || 0, share: Math.round(((Number(row.value) || 0) / max) * 100) }));
+  }
+
   extractDateParts(dateStr: string): number[] {
     return  dateStr.split('-').map(part => parseInt(part, 10));
   }

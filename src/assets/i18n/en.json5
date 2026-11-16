@@ -8259,4 +8259,83 @@
   "search.filters.applied.f.supervisor": "Supervisor",
 
   "browse.metadata.supervisor": "Supervisor",
+
+  "karu.item.type": "Type",
+
+  "karu.item.date": "Date",
+
+  "karu.item.volume": "Volume",
+
+  "karu.item.language": "Language",
+
+  "karu.item.about": "About this item",
+
+  "karu.item.rights": "Rights",
+
+  "karu.item.degree": "Degree",
+
+  "karu.item.permalink": "Permanent link",
+
+  "karu.item.download": "Download",
+
+  "karu.item.abstract.more": "Read full abstract",
+
+  "karu.item.abstract.less": "Show less",
+
+  "karu.item.supervisor.link": "All works supervised by {{ name }}",
+
+  "karu.item.related.same-title": "Related publications",
+
+  "karu.item.related.supervisor": "More supervised by {{ name }}",
+
+  "karu.item.related.department": "More from the {{ name }}",
+
+  "karu.item.related.view-all": "View all {{ count }}",
+
+  "newsletter.listelement.badge": "Newsletter",
+
+  "newsletter.page.titleprefix": "Newsletter",
+
+  "graduationbooklet.listelement.badge": "Graduation Booklet",
+
+  "conferencepresentation.listelement.badge": "Conference Presentation",
+
+  "conferencepresentation.page.titleprefix": "Conference Presentation",
+
+  "karu.item.about.caption": "Details of this item",
+
+  "karu.profile.tab.publications": "Publications",
+
+  "karu.profile.tab.supervised": "Theses supervised",
+
+  "karu.profile.find": "Find this scholar",
+
+  "karu.profile.details": "Profile details",
+
+  "karu.profile.impact.title": "At a Glance",
+  "karu.profile.impact.loading": "Loading usage figures…",
+  "karu.profile.impact.more": "More Usage Details",
+  "karu.profile.impact.less": "Hide details",
+
+  "karu.profile.impact.active": "Publishing",
+
+  "karu.profile.impact.publications": "Publications",
+
+  "karu.profile.impact.supervised": "Theses supervised",
+
+  "karu.profile.impact.views": "Views of their works",
+
+  "karu.profile.impact.downloads": "Downloads",
+
+  "karu.profile.impact.countries": "Countries reached",
+
+  "karu.profile.impact.topWorks": "Most viewed works",
+
+  "karu.profile.impact.viewsShort": "views",
+
+  "karu.profile.impact.downloadsShort": "downloads",
+
+  "karu.profile.impact.readers": "Where readers are",
+
+  "karu.profile.impact.trend": "Views by month",
 }
