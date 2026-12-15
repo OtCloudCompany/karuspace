@@ -4,7 +4,6 @@ import { RouterLink } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { ProfileWorksComponent } from './profile-works/profile-works.component';
 import { ProfileImpactComponent } from './profile-impact/profile-impact.component';
-import { RelatedItemsComponent } from 'src/app/item-page/simple/related-items/related-items-component';
 import { ThemedResultsBackButtonComponent } from 'src/app/shared/results-back-button/themed-results-back-button.component';
 import { ThemedThumbnailComponent } from 'src/app/thumbnail/themed-thumbnail.component';
 
@@ -23,7 +22,6 @@ import { StripLineBreaksPipe } from 'src/themes/kubuni/app/otcloud-apps/strip-li
   templateUrl: './person.component.html',
   imports: [
     AsyncPipe,
-    RelatedItemsComponent,
     RouterLink,
     ProfileWorksComponent,
     ProfileImpactComponent,

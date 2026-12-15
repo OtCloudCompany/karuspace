@@ -111,13 +111,10 @@
           </table>
         </section>
       }
-
-      <ds-related-items [parentItem]="object" [relationType]="'isProjectOfPerson'"
-        [label]="'item.page.projects' | translate">
-      </ds-related-items>
     </div>
   </div>
 
-  <!-- One tab per kind of related work (publications, theses supervised); empty tabs are not shown -->
+  <!-- One tab per entity type linked to the profile (publications, presentations, patents, grants,
+       theses supervised, memberships...); empty tabs are not shown -->
   <ds-karu-profile-works [item]="object"></ds-karu-profile-works>
 </article>
