@@ -108,6 +108,8 @@ export class KaruItemViewComponent implements OnInit {
   handleUri: string;
   doi: string;
   doiUrl: string;
+  /** dc.relation.uri links other than the DOI, e.g. the copy held by another repository */
+  externalLinks: string[] = [];
   advisors: NameLink[] = [];
   aboutRows: MetaRow[] = [];
   rightsHolders: string[] = [];
@@ -174,6 +176,9 @@ export class KaruItemViewComponent implements OnInit {
       this.doiUrl = /^https?:\/\//i.test(this.doi) ? this.doi : `https://doi.org/${this.doi.replace(/^doi:\s*/i, '')}`;
       this.doi = this.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
     }
+
+    const sameAsDoi = (u: string) => !!this.doiUrl && u.replace(/^https?:\/\/(dx\.)?doi\.org\//i, '').toLowerCase() === (this.doi || '').toLowerCase();
+    this.externalLinks = Array.from(new Set(all('dc.relation.uri').filter((u: string) => /^https?:\/\//i.test(u) && !sameAsDoi(u))));
 
     this.advisors = all('dc.contributor.advisor').map((name: string) => ({
       name,
