@@ -66,13 +66,14 @@ export class ProfileImpactComponent implements OnInit {
     const toItems = (rd: RemoteData<any>): Item[] => (rd.payload?.page || []).map((r: any) => r.indexableObject as Item).filter((i: Item) => !!i?._links?.self);
     forkJoin([
       this.find(`f.isAuthorOfPublication=${this.item.id},equals`, 'default-relationships'),
-      // Fails (and counts as none) until the backend has the isAuthorOfPresentation filter
+      // These fail (and count as none) until the backend has the matching discovery filter
       this.find(`f.isAuthorOfPresentation=${this.item.id},equals`, 'default-relationships'),
-    ]).subscribe(([pubRD, presRD]: RemoteData<any>[]) => {
+      this.find(`f.isAuthorOfConferencePresentation=${this.item.id},equals`, 'default-relationships'),
+    ]).subscribe(([pubRD, presRD, confRD]: RemoteData<any>[]) => {
       const pubs = toItems(pubRD);
-      const pres = toItems(presRD);
+      const pres = [...toItems(presRD), ...toItems(confRD)];
       this.publications.set(pubRD.payload?.totalElements || pubs.length);
-      this.presentations.set(presRD.payload?.totalElements || pres.length);
+      this.presentations.set((presRD.payload?.totalElements || 0) + (confRD.payload?.totalElements || 0) || pres.length);
       const items: Item[] = [...pubs, ...pres];
       const years = items.map((i: Item) => parseInt((i.firstMetadataValue('dc.date.issued') || '').slice(0, 4), 10)).filter((y: number) => y > 1900);
       if (years.length) {
