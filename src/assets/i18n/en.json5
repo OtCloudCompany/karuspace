@@ -8085,6 +8085,7 @@
   "browse.metadata.supervisor.breadcrumbs": "By Supervisor",
 
   "menu.section.browse_global_by_supervisor": "By Supervisor",
+  "menu.section.browse_global_by_coar_types_sentence": "By Type",
 
   "item.page.person.academicQualifications": "Academic Qualifications",
 
@@ -8308,6 +8309,261 @@
 
   "karu.profile.tab.supervised": "Theses supervised",
 
+  "patent.listelement.badge": "Patent / Copyright",
+
+  "patent.page.titleprefix": "Patent / Copyright: ",
+
+  "patent.search.results.head": "Patents & Copyrights Search Results",
+
+  "search.filters.entityType.Patent": "Patent / Copyright",
+
+  "membership.listelement.badge": "Membership",
+
+  "membership.page.titleprefix": "Membership: ",
+
+  "membership.search.results.head": "Professional Memberships Search Results",
+
+  "search.filters.entityType.Membership": "Membership",
+
+  "thesis.search.results.head": "Theses Search Results",
+
+  "search.filters.entityType.Thesis": "Thesis",
+
+  "presentation.search.results.head": "Presentations Search Results",
+
+  "search.filters.entityType.Presentation": "Presentation",
+
+  "conferencepresentation.search.results.head": "Conference Presentations Search Results",
+
+  "search.filters.entityType.ConferencePresentation": "Conference Presentation",
+
+  "newspaperarticle.search.results.head": "Newspaper Articles Search Results",
+
+  "search.filters.entityType.NewspaperArticle": "Newspaper Article",
+
+  "newsletter.search.results.head": "Newsletters Search Results",
+
+  "search.filters.entityType.Newsletter": "Newsletter",
+
+  "graduationbooklet.search.results.head": "Graduation Booklets Search Results",
+
+  "search.filters.entityType.GraduationBooklet": "Graduation Booklet",
+
+  "search.filters.entityType.Journal": "Journal",
+
+  "item.page.relationships.isPublicationOfAuthor": "Publications",
+
+  "item.page.relationships.isProjectOfPublication": "Research Projects",
+
+  "item.page.relationships.isPublicationOfProject": "Publications",
+
+  "item.page.relationships.isOrgUnitOfPublication": "Organizational Units",
+
+  "item.page.relationships.isPublicationOfOrgUnit": "Publications",
+
+  "item.page.relationships.isProjectOfPerson": "Research Projects",
+
+  "item.page.relationships.isPersonOfProject": "People",
+
+  "item.page.relationships.isPersonOfOrgUnit": "People",
+
+  "item.page.relationships.isProjectOfOrgUnit": "Research Projects",
+
+  "item.page.relationships.isVolumeOfJournal": "Journal Volumes",
+
+  "item.page.relationships.isJournalOfVolume": "Journal",
+
+  "item.page.relationships.isIssueOfJournalVolume": "Journal Issues",
+
+  "item.page.relationships.isJournalVolumeOfIssue": "Journal Volume",
+
+  "item.page.relationships.isPublicationOfJournalIssue": "Publications",
+
+  "item.page.relationships.isJournalIssueOfPublication": "Journal Issue",
+
+  "item.page.relationships.isAuthorOfThesis": "Authors",
+
+  "item.page.relationships.isThesisOfAuthor": "Theses",
+
+  "item.page.relationships.isAuthorOfGraduationBooklet": "Authors",
+
+  "item.page.relationships.isGraduationBookletOfAuthor": "Graduation Booklets",
+
+  "item.page.relationships.isAuthorOfConferencePresentation": "Presenters",
+
+  "item.page.relationships.isConferencePresentationOfAuthor": "Conference Presentations",
+
+  "item.page.relationships.isAuthorOfNewsletter": "Authors",
+
+  "item.page.relationships.isNewsletterOfAuthor": "Newsletters",
+
+  "item.page.relationships.isAuthorOfPresentation": "Presenters",
+
+  "item.page.relationships.isPresentationOfAuthor": "Presentations",
+
+  "item.page.relationships.isAuthorOfNewspaperArticle": "Authors",
+
+  "item.page.relationships.isNewspaperArticleOfAuthor": "Newspaper Articles",
+
+  "item.page.relationships.isInventorOfPatent": "Inventors / Creators",
+
+  "item.page.relationships.isPatentOfInventor": "Patents & Copyrights",
+
+  "item.page.relationships.isPrincipalInvestigatorOfProject": "Principal Investigator",
+
+  "item.page.relationships.isProjectOfPrincipalInvestigator": "Grants (PI)",
+
+  "item.page.relationships.isCoInvestigatorOfProject": "Co-investigators",
+
+  "item.page.relationships.isProjectOfCoInvestigator": "Grants (Co-investigator)",
+
+  "item.page.relationships.isMemberOfMembership": "Member",
+
+  "item.page.relationships.isMembershipOfMember": "Professional Memberships",
+
+  "item.page.relationships.isAdvisorOfThesis": "Supervisors",
+
+  "item.page.relationships.isThesisOfAdvisor": "Theses Supervised",
+
+  "relationships.Thesis.isAuthorOfThesis.Person": "Authors",
+
+  "relationships.Person.isThesisOfAuthor.Thesis": "Theses",
+
+  "relationships.GraduationBooklet.isAuthorOfGraduationBooklet.Person": "Authors",
+
+  "relationships.Person.isGraduationBookletOfAuthor.GraduationBooklet": "Graduation Booklets",
+
+  "relationships.ConferencePresentation.isAuthorOfConferencePresentation.Person": "Presenters",
+
+  "relationships.Person.isConferencePresentationOfAuthor.ConferencePresentation": "Conference Presentations",
+
+  "relationships.Newsletter.isAuthorOfNewsletter.Person": "Authors",
+
+  "relationships.Person.isNewsletterOfAuthor.Newsletter": "Newsletters",
+
+  "relationships.Presentation.isAuthorOfPresentation.Person": "Presenters",
+
+  "relationships.Person.isPresentationOfAuthor.Presentation": "Presentations",
+
+  "relationships.NewspaperArticle.isAuthorOfNewspaperArticle.Person": "Authors",
+
+  "relationships.Person.isNewspaperArticleOfAuthor.NewspaperArticle": "Newspaper Articles",
+
+  "relationships.Patent.isInventorOfPatent.Person": "Inventors / Creators",
+
+  "relationships.Person.isPatentOfInventor.Patent": "Patents & Copyrights",
+
+  "relationships.Project.isPrincipalInvestigatorOfProject.Person": "Principal Investigator",
+
+  "relationships.Person.isProjectOfPrincipalInvestigator.Project": "Grants (PI)",
+
+  "relationships.Project.isCoInvestigatorOfProject.Person": "Co-investigators",
+
+  "relationships.Person.isProjectOfCoInvestigator.Project": "Grants (Co-investigator)",
+
+  "relationships.Membership.isMemberOfMembership.Person": "Member",
+
+  "relationships.Person.isMembershipOfMember.Membership": "Professional Memberships",
+
+  "relationships.Thesis.isAdvisorOfThesis.Person": "Supervisors",
+
+  "relationships.Person.isThesisOfAdvisor.Thesis": "Theses Supervised",
+
+  "search.filters.filter.isAuthorOfPublication.head": "Author",
+
+  "search.filters.filter.isAuthorOfPublication.placeholder": "Author",
+
+  "search.filters.filter.isAuthorOfPublication.label": "Search author",
+
+  "search.filters.filter.isProjectOfPublication.head": "Project",
+
+  "search.filters.filter.isProjectOfPublication.placeholder": "Project",
+
+  "search.filters.filter.isProjectOfPublication.label": "Search project",
+
+  "search.filters.applied.f.isProjectOfPublication": "Project",
+
+  "search.filters.filter.isOrgUnitOfPublication.head": "Organizational Unit",
+
+  "search.filters.filter.isOrgUnitOfPublication.placeholder": "Organizational Unit",
+
+  "search.filters.filter.isOrgUnitOfPublication.label": "Search organizational unit",
+
+  "search.filters.applied.f.isOrgUnitOfPublication": "Organizational Unit",
+
+  "search.filters.filter.isPublicationOfJournalIssue.head": "Journal Issue",
+
+  "search.filters.filter.isPublicationOfJournalIssue.placeholder": "Journal Issue",
+
+  "search.filters.filter.isPublicationOfJournalIssue.label": "Search journal issue",
+
+  "search.filters.applied.f.isPublicationOfJournalIssue": "Journal Issue",
+
+  "search.filters.filter.isJournalOfPublication.head": "Journal",
+
+  "search.filters.filter.isJournalOfPublication.placeholder": "Journal",
+
+  "search.filters.filter.isJournalOfPublication.label": "Search journal",
+
+  "search.filters.applied.f.isJournalOfPublication": "Journal",
+
+  "search.filters.filter.isInventorOfPatent.head": "Inventor / Creator",
+
+  "search.filters.filter.isInventorOfPatent.placeholder": "Inventor / Creator",
+
+  "search.filters.filter.isInventorOfPatent.label": "Search inventor / creator",
+
+  "search.filters.applied.f.isInventorOfPatent": "Inventor / Creator",
+
+  "search.filters.filter.isPrincipalInvestigatorOfProject.head": "Principal Investigator",
+
+  "search.filters.filter.isPrincipalInvestigatorOfProject.placeholder": "Principal Investigator",
+
+  "search.filters.filter.isPrincipalInvestigatorOfProject.label": "Search principal investigator",
+
+  "search.filters.applied.f.isPrincipalInvestigatorOfProject": "Principal Investigator",
+
+  "search.filters.filter.isCoInvestigatorOfProject.head": "Co-investigator",
+
+  "search.filters.filter.isCoInvestigatorOfProject.placeholder": "Co-investigator",
+
+  "search.filters.filter.isCoInvestigatorOfProject.label": "Search co-investigator",
+
+  "search.filters.applied.f.isCoInvestigatorOfProject": "Co-investigator",
+
+  "search.filters.filter.isMemberOfMembership.head": "Member",
+
+  "search.filters.filter.isMemberOfMembership.placeholder": "Member",
+
+  "search.filters.filter.isMemberOfMembership.label": "Search member",
+
+  "search.filters.applied.f.isMemberOfMembership": "Member",
+
+  "search.filters.filter.point.head": "Location",
+
+  "search.filters.filter.point.placeholder": "Location",
+
+  "search.filters.filter.point.label": "Search location",
+
+  "search.filters.filter.dateIssued.placeholder": "Date",
+
+  "search.filters.filter.dateIssued.label": "Search date",
+
+  "search.filters.applied.f.dateIssued": "Date",
+
+  "search.filters.filter.has_content_in_original_bundle.placeholder": "Has Files",
+
+  "search.filters.filter.has_content_in_original_bundle.label": "Search has files",
+
+  "search.filters.filter.has_geospatial_metadata.placeholder": "Has Geospatial Data",
+
+  "search.filters.filter.has_geospatial_metadata.label": "Search has geospatial data",
+
+  "browse.metadata.coar_types_sentence": "Type",
+
+  "browse.metadata.coar_types_sentence.breadcrumbs": "Browse by Type",
+
+  "browse.comcol.by.coar_types_sentence": "By Type",
   "karu.profile.tab.presentations": "Presentations",
 
   "karu.profile.tab.conferencePresentations": "Conference presentations",
