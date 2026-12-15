@@ -5,18 +5,26 @@
       @for (tab of tabs(); track tab.id) {
         <li [ngbNavItem]="tab.id" role="presentation">
           <a ngbNavLink role="tab">
-            {{ tab.label | translate }} <span class="karu-tab-count">{{ tab.count }}</span>
+            {{ tab.label }} <span class="karu-tab-count">{{ tab.count }}</span>
           </a>
           <ng-template ngbNavContent>
             <div class="mt-4">
-              <ds-configuration-search-page
-                [fixedFilterQuery]="tab.fixedFilter"
-                [configuration]="tab.configuration"
-                [searchEnabled]="true"
-                [showSidebar]="tab.sidebar"
-                [sideBarWidth]="3"
-                [showCsvExport]="true">
-              </ds-configuration-search-page>
+              @if (tab.mode === 'search') {
+                <ds-configuration-search-page
+                  [fixedFilterQuery]="tab.fixedFilter"
+                  [configuration]="tab.configuration"
+                  [searchEnabled]="true"
+                  [showSidebar]="tab.sidebar"
+                  [sideBarWidth]="3"
+                  [showCsvExport]="true">
+                </ds-configuration-search-page>
+              } @else {
+                <div class="karu-profile-related">
+                  <ds-related-items [parentItem]="item" [relationType]="tab.relationLabel"
+                    [incrementBy]="10" [label]="tab.label">
+                  </ds-related-items>
+                </div>
+              }
             </div>
           </ng-template>
         </li>

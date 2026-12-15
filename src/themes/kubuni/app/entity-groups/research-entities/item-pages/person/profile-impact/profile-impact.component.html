@@ -1,4 +1,4 @@
-@if (publications() > 0 || supervised() > 0) {
+@if (publications() > 0 || presentations() > 0 || supervised() > 0) {
   <section class="karu-impact" [attr.aria-label]="'karu.profile.impact.title' | translate">
     <div class="karu-impact-head">
       <h2 class="karu-impact-title">{{ 'karu.profile.impact.title' | translate }}</h2>
@@ -12,6 +12,12 @@
         <div class="karu-impact-fig">
           <dd>{{ publications() | number }}</dd>
           <dt>{{ 'karu.profile.impact.publications' | translate }}</dt>
+        </div>
+      }
+      @if (presentations() > 0) {
+        <div class="karu-impact-fig">
+          <dd>{{ presentations() | number }}</dd>
+          <dt>{{ 'karu.profile.impact.presentations' | translate }}</dt>
         </div>
       }
       @if (supervised() > 0) {

@@ -22,7 +22,8 @@ interface WorkStat { title: string; route: string; views: number; downloads: num
  * REST reports (TotalVisits, TotalDownloads, TotalVisitsPerMonth, TopCountries) of each
  * publication are added up in the browser. No backend code or extra endpoint is involved.
  *
- * Views and downloads cover the scholar's own publications (up to 100), not the theses they
+ * Views and downloads cover the scholar's own publications and presentations (up to 100 of
+ * each), not the theses they
  * supervised, because those belong to the student.
  */
 @Component({
@@ -36,6 +37,7 @@ export class ProfileImpactComponent implements OnInit {
   @Input() item: Item;
 
   publications = signal(0);
+  presentations = signal(0);
   supervised = signal(0);
   views = signal(0);
   downloads = signal(0);
@@ -61,9 +63,17 @@ export class ProfileImpactComponent implements OnInit {
       return;
     }
     const name = `${this.item.firstMetadataValue('person.familyName')}, ${this.item.firstMetadataValue('person.givenName')}`;
-    this.find(`f.isAuthorOfPublication=${this.item.id},equals`, 'default-relationships').subscribe((rd: RemoteData<any>) => {
-      const items: Item[] = (rd.payload?.page || []).map((r: any) => r.indexableObject as Item).filter((i: Item) => !!i?._links?.self);
-      this.publications.set(rd.payload?.totalElements || items.length);
+    const toItems = (rd: RemoteData<any>): Item[] => (rd.payload?.page || []).map((r: any) => r.indexableObject as Item).filter((i: Item) => !!i?._links?.self);
+    forkJoin([
+      this.find(`f.isAuthorOfPublication=${this.item.id},equals`, 'default-relationships'),
+      // Fails (and counts as none) until the backend has the isAuthorOfPresentation filter
+      this.find(`f.isAuthorOfPresentation=${this.item.id},equals`, 'default-relationships'),
+    ]).subscribe(([pubRD, presRD]: RemoteData<any>[]) => {
+      const pubs = toItems(pubRD);
+      const pres = toItems(presRD);
+      this.publications.set(pubRD.payload?.totalElements || pubs.length);
+      this.presentations.set(presRD.payload?.totalElements || pres.length);
+      const items: Item[] = [...pubs, ...pres];
       const years = items.map((i: Item) => parseInt((i.firstMetadataValue('dc.date.issued') || '').slice(0, 4), 10)).filter((y: number) => y > 1900);
       if (years.length) {
         this.firstYear.set(Math.min(...years));
