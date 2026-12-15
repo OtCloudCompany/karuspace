@@ -39,7 +39,7 @@ export class CitationGeneratorComponent implements OnInit {
   }
 
   generateCitations(){
-    let dateIssued = this.object.firstMetadataValue(['dc.date.issued']);
+    let dateIssued = this.object.firstMetadataValue(['dc.date.issued', 'project.startDate']);
     let identifierUrls  = this.object.allMetadataValues(['dc.identifier.uri']);
     // Theses are cited as theses ("[Master's thesis, Karatina University]"), not as journal articles
     const itemType = (this.object.firstMetadataValue(['dc.type']) || '').toLowerCase();
@@ -89,7 +89,9 @@ export class CitationGeneratorComponent implements OnInit {
   }
 
   extractDateParts(dateStr: string): number[] {
-    return  dateStr.split('-').map(part => parseInt(part, 10));
+    // Grants, memberships and copyrights may have no issue date
+    if (!dateStr) { return []; }
+    return dateStr.split('-').map(part => parseInt(part, 10));
   }
 
   getMLATemplate(){

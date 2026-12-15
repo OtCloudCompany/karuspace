@@ -111,6 +111,8 @@ export class UsageMetricsComponent implements OnInit {
   }
 
   extractDateParts(dateStr: string): number[] {
-    return  dateStr.split('-').map(part => parseInt(part, 10));
+    // Grants, memberships and copyrights may have no issue date
+    if (!dateStr) { return []; }
+    return dateStr.split('-').map(part => parseInt(part, 10));
   }
 }
