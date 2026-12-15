@@ -1394,6 +1394,10 @@ ds-search-label a.badge,
 .karu-profile-related .simple-view-element-header { display: none; }
 .karu-profile-related ds-listable-object-component-loader { display: block; padding: 0.75rem 0; border-bottom: 1px solid #efe7d6; }
 
+/* Record cards for patents, grants and memberships */
+.karu-record-facts { color: var(--karu-green, #068545); font-weight: 500; }
+.karu-record-label { font-weight: 600; }
+
 /* Works tabs: the active tab is marked by a gold bar, with the count as a pill */
 .karu-tabs.nav-tabs {
   border-bottom: 2px solid #efe7d6;

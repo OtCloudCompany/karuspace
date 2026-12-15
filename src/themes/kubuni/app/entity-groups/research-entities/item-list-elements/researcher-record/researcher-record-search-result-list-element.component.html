@@ -1,0 +1,37 @@
+<div class="karu-record">
+  @if (showLabel) {
+    <ds-badges [object]="dso" [context]="context"></ds-badges>
+  }
+  <ds-truncatable [id]="dso.id">
+    @if (linkType !== linkTypes.None) {
+      <a [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
+        [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null"
+        [routerLink]="[itemPageRoute]" class="lead item-list-title dont-break-out"
+        [dsMetadata]="dsoTitle" role="link" tabindex="0"></a>
+    } @else {
+      <span class="lead item-list-title dont-break-out" [dsMetadata]="dsoTitle"></span>
+    }
+    @if (facts.length > 0) {
+      <p class="karu-record-facts mb-1">
+        @for (fact of facts; track $index; let last = $last) {
+          <span>{{ fact }}</span>
+          @if (!last) {
+            <span class="karu-dot" aria-hidden="true"> · </span>
+          }
+        }
+      </p>
+    }
+    @for (line of people; track line.label) {
+      <p class="karu-record-people text-muted mb-1">
+        <span class="karu-record-label">{{ line.label | translate }}:</span> {{ line.values.join('; ') }}
+      </p>
+    }
+    @if (firstMetadataValue('dc.description.abstract'); as abstract) {
+      <div class="item-list-abstract">
+        <ds-truncatable-part [id]="dso.id" [minLines]="2">
+          <span [dsMetadata]="firstMetadata('dc.description.abstract')"></span>
+        </ds-truncatable-part>
+      </div>
+    }
+  </ds-truncatable>
+</div>

@@ -2,6 +2,8 @@ import { JournalComponent } from './app/entity-groups/journal-entities/item-page
 import { JournalIssueComponent } from './app/entity-groups/journal-entities/item-pages/journal-issue/journal-issue.component';
 import { JournalVolumeComponent } from './app/entity-groups/journal-entities/item-pages/journal-volume/journal-volume.component';
 import { PersonComponent } from './app/entity-groups/research-entities/item-pages/person/person.component';
+import { ResearcherRecordListElementComponent } from './app/entity-groups/research-entities/item-list-elements/researcher-record/researcher-record-list-element.component';
+import { ResearcherRecordSearchResultListElementComponent } from './app/entity-groups/research-entities/item-list-elements/researcher-record/researcher-record-search-result-list-element.component';
 import { PublicationComponent } from './app/item-page/simple/item-types/publication/publication.component';
 import { UntypedItemComponent } from './app/item-page/simple/item-types/untyped-item/untyped-item.component';
 import { BrowseEntryListElementComponent } from './app/shared/object-list/browse-entry-list-element/browse-entry-list-element.component';
@@ -19,6 +21,8 @@ export const LISTABLE_COMPONENTS = [
   JournalIssueComponent,
   JournalVolumeComponent,
   PersonComponent,
+  ResearcherRecordListElementComponent,
+  ResearcherRecordSearchResultListElementComponent,
   PublicationComponent,
   UntypedItemComponent,
   CommunityListElementComponent,
